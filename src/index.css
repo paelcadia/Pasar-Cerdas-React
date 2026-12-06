@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-app-canvas: #F5F7FA;
+  --color-app-blue: #175F98;
+  --color-app-light: #EAF3F8;
+
+  --color-bca-dark: #17466F;
+  --color-bca-main: #1768A5;
+  --color-bca-accent: #3B8FC4;
+  --color-bca-light: #EAF3F8;
+  --color-bca-gold: #B87928;
+
+  --color-success: #16866A;
+  --color-warning: #B87928;
+  --color-danger: #C44747;
+  --color-info: #2563EB;
+
+  --color-income: #16866A;
+  --color-expense: #C44747;
+  --color-transaction: #2563EB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    background-color: #f5f7fa;
+    color: #1c2d3d;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(59, 143, 196, 0.65);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: #17466f;
+    background: #dcecf5;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
+    font: inherit;
+    color: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #8493a3;
+    opacity: 1;
+  }
+
+
+
+
+
+
+
+
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.app-surface-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(221, 229, 236, 0.9);
+  box-shadow: 0 12px 32px -16px rgba(31, 61, 88, 0.18);
+}
+
+.app-brand-gradient {
+  background: linear-gradient(135deg, #17466f 0%, #1768a5 58%, #3b8fc4 100%);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+.header-curve {
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-curve-lg {
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+.ornament-circle-large {
+  position: absolute;
+  top: -55px;
+  right: -45px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn-shadow {
+  box-shadow: 0 8px 20px -4px rgba(23, 104, 165, 0.28);
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.625rem);
+}
+
+.dashed-line {
+  background-image: linear-gradient(to right, #cbd5e1 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: bottom;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+.otp-input {
+  width: 44px;
+  height: 54px;
+  text-align: center;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #1c2d3d;
+  background-color: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  transition: all 0.18s ease;
+}
+.otp-input:focus {
+  background-color: #ffffff;
+  border-color: #1768a5;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 143, 196, 0.18);
+}
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.custom-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748B'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.5em;
+}
