@@ -58,21 +58,124 @@ function AppRoutes() {
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<PublicOnly><LoginPage /></PublicOnly>} />
-          <Route path="/otp" element={<PublicOnly><OtpVerificationPage /></PublicOnly>} />
-          <Route path="/dashboard" element={<RequireAuth><MainDashboardPage /></RequireAuth>} />
-          <Route path="/kiosku" element={<RequireAuth><KioskuDashboardPage /></RequireAuth>} />
-          <Route path="/kiosku/edit" element={<RequireAuth><KioskuEditPage /></RequireAuth>} />
-          <Route path="/tagihan" element={<RequireAuth><TagihanPage /></RequireAuth>} />
-          <Route path="/pay-retribution" element={<RequireAuth><PayRetributionPage /></RequireAuth>} />
-          <Route path="/payment-confirmation" element={<RequireAuth><PaymentConfirmationPage /></RequireAuth>} />
-          <Route path="/history" element={<RequireAuth><HistoryListPage /></RequireAuth>} />
-          <Route path="/history/:id" element={<RequireAuth><HistoryDetailPage /></RequireAuth>} />
-          <Route path="/notifications" element={<RequireAuth><NotificationPage /></RequireAuth>} />
-          <Route path="/guide" element={<RequireAuth><GuidePage /></RequireAuth>} />
-          <Route path="/pengaturan" element={<RequireAuth><PengaturanPage /></RequireAuth>} />
-          <Route path="/admin" element={<RequireAuth><AdminDashboardPage /></RequireAuth>} />
-          <Route path="*" element={<Navigate to={auth.isLoggedIn ? '/dashboard' : '/'} replace />} />
+          <Route
+            path="/"
+            element={
+              <PublicOnly>
+                <LoginPage />
+              </PublicOnly>
+            }
+          />
+          <Route
+            path="/otp"
+            element={
+              <PublicOnly>
+                <OtpVerificationPage />
+              </PublicOnly>
+            }
+          />
+
+          <Route
+            path="/dashboard"
+            element={
+              <RequireAuth>
+                <MainDashboardPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/kiosku"
+            element={
+              <RequireAuth>
+                <KioskuDashboardPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/kiosku/edit"
+            element={
+              <RequireAuth>
+                <KioskuEditPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/tagihan"
+            element={
+              <RequireAuth>
+                <TagihanPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/pay-retribution"
+            element={
+              <RequireAuth>
+                <PayRetributionPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/payment-confirmation"
+            element={
+              <RequireAuth>
+                <PaymentConfirmationPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <RequireAuth>
+                <HistoryListPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/history/:id"
+            element={
+              <RequireAuth>
+                <HistoryDetailPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <RequireAuth>
+                <NotificationPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/guide"
+            element={
+              <RequireAuth>
+                <GuidePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/pengaturan"
+            element={
+              <RequireAuth>
+                <PengaturanPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <RequireAuth>
+                <AdminDashboardPage />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="*"
+            element={<Navigate to={auth.isLoggedIn ? '/dashboard' : '/'} replace />}
+          />
         </Routes>
       </Suspense>
     </>
