@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/Pasar-Cerdas-React/',
   plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
